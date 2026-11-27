@@ -62,12 +62,14 @@
         </svg>
         <figcaption>Every step of a job writes to one central log, so its status is always visible.</figcaption>
       </figure>
+      <p>It is a web app built on Google Apps Script. The engineer fills in one form, and the system produces the department's official documents, ready to sign.</p>
       <ul>
-        <li><strong>Digital versions of the department's own ISO 9001 forms</strong> for maintenance requests, work permits and spare parts.</li>
-        <li><strong>Automated tracking</strong>: every job carries its status from request to closure, so nobody has to chase paper to find out where it stands.</li>
-        <li><strong>A central log</strong> of all requests, permits and parts in one place,.</li>
-        <li><strong>Automatic PDF generation</strong> of the completed forms, ready to sign and archive.</li>
-        <li><strong>KPI and performance tracking</strong>, built on the data the log collects.</li>
+        <li><strong>One form, three documents.</strong> The maintenance request (F-01) is always created. Ticking a box adds the maintenance work permit (form 2) and the spare-parts and technical-approval request (form 3) from the same data, so nothing is typed twice.</li>
+        <li><strong>Automatic request numbers</strong> that follow the department's own numbering method, sequenced per discipline, contractor and maintenance type.</li>
+        <li><strong>The full engineering record</strong>: priority, operational impact, safety risk, asset details and criticality, fault description and initial actions, work start and end, and a parts table with part numbers, manufacturers, quantities and purchase-order tracking.</li>
+        <li><strong>PDFs generated from the official templates</strong> into a shared folder, with every date in both Hijri (Umm al-Qura) and Gregorian.</li>
+        <li><strong>Edit and regenerate</strong>: look up any request by its number, change it, and the PDFs are rebuilt automatically.</li>
+        <li><strong>A central log</strong> in a spreadsheet that every request writes to, which is the base for KPI and contractor performance tracking.</li>
       </ul>
     </section>
 
@@ -76,19 +78,40 @@
       <div class="numbers">
         <div><b>20%+</b><span>less processing time for the department and contractors</span></div>
         <div><b>25+</b><span>substations covered by one workflow</span></div>
-        <div><b>3</b><span>controlled forms digitized end to end</span></div>
+        <div><b>3 in 1</b><span>request, permit and spare-parts forms produced from a single entry</span></div>
       </div>
       <p>It was built from the inside: I wrote it while doing the same maintenance work it supports, so it fits how the department and its contractors actually work in the field.</p>
     </section>
 
     <section class="prose" aria-labelledby="screens">
-      <h2 id="screens" class="tap">Screens</h2>
+      <h2 id="screens" class="tap">The request screen</h2>
+      <figure class="figure mid">
+        <div class="mock" dir="rtl" lang="ar" aria-label="Recreation of the request form with sample data">
+          <div class="mock-bar">تقديم أو تعديل طلب صيانة (F-01)</div>
+          <div class="mock-grid">
+            <label>تخصص الصيانة<span>كهربائي</span></label>
+            <label>نوع الصيانة<span>تصحيحية</span></label>
+            <label>الأولوية<span>عالية</span></label>
+            <label>مخاطر السلامة<span>متوسطة</span></label>
+            <label>اسم الأصل<span>لوحة توزيع جهد منخفض (مثال)</span></label>
+            <label>فئة الأصل<span>لوحات كهربائية</span></label>
+            <label class="wide">وصف العطل / الملاحظة<span>فصل متكرر للقاطع الرئيسي، يلزم الفحص والقياس (بيانات تجريبية)</span></label>
+          </div>
+          <div class="mock-checks">
+            <span><i></i>إرفاق تصريح أعمال الصيانة (نموذج 2)</span>
+            <span><i></i>إرفاق طلب قطع غيار (نموذج 3)</span>
+          </div>
+          <div class="mock-actions">
+            <b>حفظ / إنشاء الطلب والـ PDF</b>
+            <em>فتح F-01 PDF</em><em>فتح نموذج 2 PDF</em><em>فتح نموذج 3 PDF</em>
+          </div>
+        </div>
+        <figcaption>A recreation of the request screen with sample data. The real system runs in Arabic, as shown. No operational data from the port appears here.</figcaption>
+      </figure>
       <div class="gallery">
-        <figure class="slot"><b>Screenshot coming</b>Request form, using mock data.</figure>
-        <figure class="slot"><b>Screenshot coming</b>Central log and job status.</figure>
-        <figure class="slot"><b>Screenshot coming</b>Generated PDF permit, with details blurred.</figure>
+        <figure class="slot"><b>Screenshot coming</b>A generated PDF, with sample data.</figure>
+        <figure class="slot"><b>Screenshot coming</b>The central log, with details blurred.</figure>
       </div>
-      <p class="muted">Screenshots will use sample data only. No operational details from the port are shown.</p>
     </section>
 
     <nav class="next-prev" aria-label="More projects">
