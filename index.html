@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdulaziz Bajafar — Electrical Engineer</title>
+<meta name="description" content="Electrical engineer in Jeddah working on MV/LV substation maintenance, switchgear, standby generators and ATS. Projects in embedded systems, FPGA and vehicle diagnostics.">
+<meta property="og:title" content="Abdulaziz Bajafar — Electrical Engineer">
+<meta property="og:description" content="Substation maintenance, switchgear and standby power, plus embedded, FPGA and vehicle-diagnostics projects.">
+<meta property="og:image" content="assets/img/portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="mark" href="index.html">Abdulaziz Bajafar</a>
+  <nav aria-label="Main">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="kaust.html">KAUST</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <div class="bus">
+
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-grid">
+        <div class="tap">
+          <h1 id="name"><span>Abdulaziz</span><span>Bajafar</span></h1>
+          <p class="role">Electrical engineer keeping 25+ port substations running, with a background in embedded systems and FPGA design.</p>
+          <div class="actions">
+            <a class="btn primary" href="assets/Abdulaziz_Bajafar_CV.pdf" download>Download CV</a>
+            <a class="btn" href="https://www.linkedin.com/in/abdulazizbajafar" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="mailto:eng.abdulaziz.mb@gmail.com">Email me</a>
+          </div>
+        </div>
+
+        <aside class="plate" aria-label="Summary">
+          <i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
+          <div class="plate-head">
+            <img src="assets/img/portrait.jpg" alt="Portrait of Abdulaziz Bajafar" width="84" height="84">
+            <div><strong>Abdulaziz M. Bajafar</strong><span>B.Sc. Electrical &amp; Computer Engineering</span></div>
+          </div>
+          <dl>
+            <dt>Accreditation</dt><dd>SCE Engineer</dd>
+            <dt>Field</dt><dd>MV/LV power, embedded systems</dd>
+            <dt>Based in</dt><dd>Jeddah, Saudi Arabia</dd>
+            <dt>Languages</dt><dd>Arabic, English</dd>
+            <dt>Status</dt><dd class="status"><span class="lamp" aria-hidden="true"></span>Open to roles, can start now</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="exp-h">
+      <h2 id="exp-h" class="tap">Experience</h2>
+
+      <div class="role-block">
+        <div class="when">Aug 2026 – present</div>
+        <div>
+          <h3>Electrical Engineer, Tamheer Program</h3>
+          <div class="org">Saudi Ports Authority (Mawani), Electrical Maintenance Department, Jeddah Islamic Port</div>
+          <ul>
+            <li>Follow preventive, corrective and emergency maintenance on site with contractors across 25+ substations: ABB and Schneider Electric MV/LV switchgear, RMUs, compact substations, feeder panels and cables.</li>
+            <li>Apply isolation (LOTO) and permit-to-work procedures from shutdown through testing to safe re-energization.</li>
+            <li>Troubleshoot synchronized standby generator sets and their sync/control panels with the OEM, and followed an ATS panel replacement through to controller configuration and changeover testing.</li>
+            <li>Perform and witness insulation resistance testing of cables, CTs and VTs after repairs, and support underground MV cable fault location.</li>
+            <li>Built the department's digital maintenance-request and work-permit system, cutting processing time by more than 20%. <a href="projects/maintenance-system.html">See how it works</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="role-block">
+        <div class="when">Jun – Aug 2024</div>
+        <div>
+          <h3>Engineering Intern</h3>
+          <div class="org">Saudi Electricity Company (SEC), Jeddah</div>
+          <ul>
+            <li>Worked on system monitoring, incident reporting and database operations in a generation and distribution environment, under utility safety practice.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="proj-h">
+      <h2 id="proj-h" class="tap">Projects</h2>
+      <div class="projects">
+
+        <a class="project-row" href="projects/vehicle-maintenance.html">
+          <div class="thumb"><img src="assets/img/obd-dashboard-compare.jpg" alt="The app's live readings shown next to the car's instrument cluster" loading="lazy"></div>
+          <div>
+            <div class="meta">Senior design project, 2024–2025</div>
+            <h3>IoT vehicle maintenance and diagnostics system</h3>
+            <p>A Flutter app that talks to the car's OBD-II port over Bluetooth, decodes live engine data, predicts the next service from real history and scores driving behaviour. Validated on real cars over 1,800-request endurance runs.</p>
+            <ul class="tags"><li>OBD-II / CAN</li><li>ELM327</li><li>Flutter</li><li>Bluetooth SPP</li></ul>
+          </div>
+        </a>
+
+        <a class="project-row" href="projects/maintenance-system.html">
+          <div class="thumb contain"><img src="assets/img/workflow-thumb.svg" alt="Workflow from maintenance request to permit, parts, log and KPI report" loading="lazy"></div>
+          <div>
+            <div class="meta">Mawani, 2026</div>
+            <h3>Digital maintenance-request and work-permit system</h3>
+            <p>Replaced paper ISO 9001 forms with a connected system for requests, permits and spare parts, with a central log, automatic PDFs and KPI tracking. In daily use by the department and its contractors.</p>
+            <ul class="tags"><li>Google Apps Script</li><li>Workflow design</li><li>ISO 9001</li><li>KPIs</li></ul>
+          </div>
+        </a>
+
+        <a class="project-row" href="projects/fpga-mpu6050.html">
+          <div class="thumb contain"><img src="assets/img/fpga-thumb.svg" alt="Block diagram: MPU-6050 sensor to MicroBlaze processor to VGA display" loading="lazy"></div>
+          <div>
+            <div class="meta">FPGA system design, 2024</div>
+            <h3>Motion-controlled graphics on an FPGA</h3>
+            <p>A MicroBlaze soft processor built from scratch on an Artix-7, reading a MPU-6050 gyroscope over I²C and steering an object on a 640×480 VGA screen generated by custom Verilog hardware.</p>
+            <ul class="tags"><li>Vivado / Vitis</li><li>MicroBlaze</li><li>Verilog</li><li>I²C, AXI</li></ul>
+          </div>
+        </a>
+
+        <a class="project-row" href="projects/chess-clock.html">
+          <div class="thumb contain"><img src="assets/img/chess-proteus.jpg" alt="Proteus schematic of the chess clock" loading="lazy"></div>
+          <div>
+            <div class="meta">Microcontroller design, 2024</div>
+            <h3>Digital chess clock on a PIC18</h3>
+            <p>A complete game clock with interrupt-driven 1 ms timing, a 16×2 LCD and five-button control, designed in Proteus and then built and run on real hardware.</p>
+            <ul class="tags"><li>PIC18F4580</li><li>Embedded C</li><li>Timer interrupts</li><li>Proteus</li></ul>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <section aria-labelledby="kaust-h">
+      <div class="tap"><div class="feature">
+        <div class="copy">
+          <h2 id="kaust-h">KAUST Energy Transition Program</h2>
+          <p>A competitive, multi-phase program run by KAUST Academy with K.A.CARE. Two intensive on-campus weeks at KAUST covering solar, wind, storage, hydrogen and carbon capture, with exams at every stage.</p>
+          <div class="facts">
+            <div><b>80 hours</b><span>of on-campus coursework</span></div>
+            <div><b>Distinction</b><span>in the introduction stage</span></div>
+          </div>
+          <a class="btn" href="kaust.html">Read about the program</a>
+        </div>
+        <div class="pic"><img src="assets/img/kaust-cert-intro.jpg" alt="KAUST Academy certificate, introduction stage, completed with distinction" loading="lazy"></div>
+      </div></div>
+    </section>
+
+    <section aria-labelledby="cred-h">
+      <h2 id="cred-h" class="tap">Education and credentials</h2>
+      <div class="creds">
+        <div><b>B.Sc. Electrical and Computer Engineering</b><span>King Abdulaziz University, Jeddah, 2025</span></div>
+        <div><b>Professional Engineer accreditation</b><span>Saudi Council of Engineers, Computer Engineering</span></div>
+        <div><b>Energy Transition Program</b><span>KAUST Academy and K.A.CARE, 2025–2026</span></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h" class="tap">Get in touch</h2>
+      <p class="lede">I'm looking for electrical engineering roles in maintenance, testing and commissioning, and power systems anywhere in Saudi Arabia.</p>
+      <p class="big"><a href="mailto:eng.abdulaziz.mb@gmail.com">eng.abdulaziz.mb@gmail.com</a></p>
+      <div class="actions">
+        <a class="btn" href="https://www.linkedin.com/in/abdulazizbajafar" target="_blank" rel="noopener">LinkedIn profile</a>
+        <a class="btn" href="assets/Abdulaziz_Bajafar_CV.pdf" download>Download CV</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Abdulaziz Bajafar</span><span>Jeddah, Saudi Arabia</span></div></footer>
+</body>
+</html>
