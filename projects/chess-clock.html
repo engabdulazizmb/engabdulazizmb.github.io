@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Chess Clock on a PIC18 — Abdulaziz Bajafar</title>
+<meta name="description" content="A two-player chess clock built on a PIC18F4580 microcontroller with interrupt-driven timing, a 16x2 LCD and five-button control.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="mark" href="../index.html">Abdulaziz Bajafar</a>
+  <nav aria-label="Main">
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#projects" aria-current="page">Projects</a>
+    <a href="../kaust.html">KAUST</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <div class="bus">
+    <div class="page-head tap">
+      <a class="crumb" href="../index.html#projects">All projects</a>
+      <h1>Digital chess clock on a PIC18</h1>
+      <p class="lede">A chess clock lives or dies on timing: a second has to be a second, every time, for both players. I designed one from the chip up. I configured a PIC18 microcontroller at register level, built the timekeeping on hardware interrupts, simulated the circuit, then built it and ran it on real hardware.</p>
+      <dl class="spec">
+        <div><dt>Context</dt><dd>EE366 microcontrollers course, KAU</dd></div>
+        <div><dt>Year</dt><dd>2024</dd></div>
+        <div><dt>Hardware</dt><dd>PIC18F4580, 16×2 LCD, 5 buttons</dd></div>
+        <div><dt>Tools</dt><dd>MPLAB X, XC8 C, Proteus</dd></div>
+      </dl>
+    </div>
+
+    <section class="prose" aria-labelledby="does">
+      <h2 id="does" class="tap">What it does</h2>
+      <ul>
+        <li>Set the starting time for both players in one-minute steps.</li>
+        <li>Count down the active player's time and switch turns with each player's own button.</li>
+        <li>Pause and resume the game.</li>
+        <li>Detect when a flag falls and announce the winner on the display.</li>
+        <li>Hold pause for three seconds to reset the whole game, so no separate reset button is needed.</li>
+      </ul>
+    </section>
+
+    <section class="prose" aria-labelledby="design">
+      <h2 id="design" class="tap">How it's built</h2>
+      <h3>Accurate time from a hardware interrupt</h3>
+      <p>Counting time with delay loops drifts as soon as the code does anything else. Instead I set the internal oscillator to 8 MHz and configured Timer1 with a 1:8 prescaler and a calculated reload value, so it overflows exactly every millisecond. The interrupt service routine reloads the timer, counts milliseconds and updates the active player's clock each full second. Button handling and the display run in the main loop without disturbing the timebase.</p>
+      <pre class="code"><code>#define _XTAL_FREQ 8000000
+#define TIMER1_PRESCALE 8
+// reload value for a 1 ms overflow
+#define TIMER1_MS_COUNT (65536 - (_XTAL_FREQ / (4 * TIMER1_PRESCALE) / 1000))</code></pre>
+      <h3>Configured at register level</h3>
+      <p>The firmware sets every configuration bit itself (oscillator, watchdog, brown-out, code protection), along with the port directions for the LCD and buttons, and the interrupt enables. Buttons are debounced in software, and the pause button measures how long it's held to tell a tap from a reset.</p>
+      <div class="gallery">
+        <figure><img class="contain" src="../assets/img/chess-flowchart.jpg" alt="Flowchart of the chess clock firmware from initialization through setup, play, switching and reset" loading="lazy"><figcaption>Firmware flowchart: setup, play, interrupt timing and reset.</figcaption></figure>
+        <figure><img class="contain" src="../assets/img/chess-proteus.jpg" alt="Proteus schematic with PIC18F4580, five buttons, resistors and LCD showing Set Initial Time" loading="lazy"><figcaption>The full circuit simulated in Proteus before building it.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="prose" aria-labelledby="demo">
+      <h2 id="demo" class="tap">Running on hardware</h2>
+      <p>After the design was proven in simulation, I built the circuit and flashed the compiled firmware to the PIC18F4580.</p>
+      <p><a class="btn" href="https://photos.app.goo.gl/DPs7uCgprGKTcHDQ6" target="_blank" rel="noopener">Watch the clock running</a></p>
+      <div class="gallery">
+        <figure class="slot"><b>Photo coming</b>The finished clock.</figure>
+        <figure class="slot"><b>Photo coming</b>Close-up of the board and LCD.</figure>
+      </div>
+    </section>
+
+    <nav class="next-prev" aria-label="More projects">
+      <a href="fpga-mpu6050.html">Previous: FPGA motion graphics</a>
+      <a href="../kaust.html">Next: KAUST Energy Transition Program</a>
+    </nav>
+  </div>
+</main>
+<footer><div class="wrap"><span>© 2026 Abdulaziz Bajafar</span><a href="mailto:eng.abdulaziz.mb@gmail.com">eng.abdulaziz.mb@gmail.com</a></div></footer>
+</body>
+</html>

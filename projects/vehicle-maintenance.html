@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IoT Vehicle Maintenance and Diagnostics System — Abdulaziz Bajafar</title>
+<meta name="description" content="Senior design project: a Flutter app connected to the car's OBD-II port over Bluetooth for live diagnostics, maintenance prediction and driver scoring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="mark" href="../index.html">Abdulaziz Bajafar</a>
+  <nav aria-label="Main">
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#projects" aria-current="page">Projects</a>
+    <a href="../kaust.html">KAUST</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <div class="bus">
+    <div class="page-head tap">
+      <a class="crumb" href="../index.html#projects">All projects</a>
+      <h1>IoT vehicle maintenance and diagnostics system</h1>
+      <p class="lede">Our senior design project at King Abdulaziz University. We built a mobile app that connects to any OBD-II car over Bluetooth, reads and decodes live engine data, predicts the next service from the car's real history, and scores how the car is being driven. Then we proved it on real cars.</p>
+      <dl class="spec">
+        <div><dt>Context</dt><dd>EE499 senior design, team of three</dd></div>
+        <div><dt>Timeline</dt><dd>Two semesters, 2024–2025</dd></div>
+        <div><dt>Hardware</dt><dd>ELM327 and Tecar OBD-II adapters</dd></div>
+        <div><dt>Software</dt><dd>Flutter (Dart), Android</dd></div>
+      </dl>
+    </div>
+
+    <section class="prose" aria-labelledby="problem">
+      <h2 id="problem" class="tap">The problem</h2>
+      <p>Most drivers service their cars on fixed intervals or when a warning light comes on. Fixed schedules ignore how the car is actually driven, and a check-engine light says almost nothing about what is wrong. Every modern car already reports its own condition through the OBD-II diagnostic port. We set out to put that data in the driver's hands and turn it into maintenance decisions.</p>
+      <p>The client requirements were strict: read real vehicle data, work across car makes without modifying the car, predict maintenance, alert the driver in time, and stay under a 3,500 SAR budget.</p>
+    </section>
+
+    <section class="prose" aria-labelledby="pivot">
+      <h2 id="pivot" class="tap">The first design, and why we changed it</h2>
+      <p>Our first architecture tapped the CAN bus directly with an Arduino and a CAN shield, buffered the data and forwarded it to the phone.</p>
+      <figure class="figure">
+        <img src="../assets/img/obd-first-design.jpg" alt="Block diagram of the first design: vehicle OBD port, CAN-bus shield, microcontroller, wireless module, smartphone" loading="lazy">
+        <figcaption>The first design: a microcontroller wired directly into the vehicle network.</figcaption>
+      </figure>
+      <p>Prototyping exposed real risks. Wiring directly into the CAN bus could damage a fuse or an ECU, manufacturers don't publish full pinouts, and many signals are restricted or vary between models. After a design review that weighed three architectures against safety, cost, compatibility and scalability, we moved to a standard ELM327 Bluetooth adapter. That meant no electrical modification to the car and one protocol stack that works across makes. The trade-off was more work on our side: everything the adapter doesn't do, the app had to do.</p>
+      <figure class="figure">
+        <img src="../assets/img/obd-block-diagram.jpg" alt="Final design: vehicle OBD-II port to ELM327 adapter (command processor and Bluetooth interface) to smartphone app" loading="lazy">
+        <figcaption>The final design. The ELM327 handles the OBD-II protocols (including ISO 15765-4 over CAN) and exposes them as a Bluetooth serial link.</figcaption>
+      </figure>
+    </section>
+
+    <section class="prose" aria-labelledby="built">
+      <h2 id="built" class="tap">What we built</h2>
+      <h3>Talking to the car</h3>
+      <p>The app opens a Bluetooth serial (SPP) link to the adapter and initializes it with AT commands, so every session starts from a known, clean state. It then sends standard OBD-II PID requests (engine RPM, speed, coolant temperature, intake temperature, mass air flow, throttle position, fuel level, module voltage and more), receives raw hexadecimal frames, and decodes them with the standard formulas, for example RPM = ((A × 256) + B) / 4.</p>
+      <div class="gallery">
+        <figure><img class="contain" src="../assets/img/obd-pid-map.jpg" alt="Dart code mapping each parameter to its OBD-II PID and unit" loading="lazy"><figcaption>The PID map in the app: each parameter, its command and its unit.</figcaption></figure>
+        <figure><img class="contain" src="../assets/img/obd-debug-app.jpg" alt="Early debug app showing Bluetooth connection and a live RPM reading" loading="lazy"><figcaption>The debug app we built first to prove raw communication with the adapter.</figcaption></figure>
+      </div>
+
+      <h3>Working around the missing odometer</h3>
+      <p>Testing across several cars showed that the odometer isn't part of the standard PID set, because most manufacturers keep it private. Our workaround: the driver enters the odometer reading once at registration, and the app tracks the distance from there using the "distance traveled since codes cleared" PID. In testing this stayed within ±2% of the real odometer over 100 km.</p>
+
+      <h3>Maintenance that learns from the car</h3>
+      <p>Drivers log services (oil changes, brake flushes and so on) against the live mileage. The app starts from a 90-day default interval, then recalculates the next service from the average of the car's real service intervals, so predictions get more accurate the longer it's used. It recommends tasks by mileage based on manufacturer schedules, supports both the manufacturer's schedule and a custom one, and sends a notification before each service is due.</p>
+      <div class="gallery">
+        <figure><img src="../assets/img/obd-maintenance-screen.jpg" alt="Maintenance screen listing next services with completed and overdue markers" loading="lazy"><figcaption>Upcoming services, with completed and overdue status.</figcaption></figure>
+        <figure><img class="contain" src="../assets/img/obd-notification.jpg" alt="Android notification: maintenance close-by reminder" loading="lazy"><figcaption>The reminder arrives before the service is due.</figcaption></figure>
+      </div>
+
+      <h3>Diagnostics and driver behaviour</h3>
+      <p>The app reads and clears diagnostic trouble codes, reads the VIN to identify the car, and records trips automatically, filtering out noise trips. During a trip it watches speed, RPM and throttle in real time. A rise of 15 km/h in a short window counts as harsh acceleration, a drop of 20 km/h as harsh braking, and each event costs 5 points from the trip score, with live logs and a summary at the end.</p>
+      <figure class="figure narrow">
+        <img src="../assets/img/obd-app-in-car.jpg" alt="The app's live dashboard on a phone held in front of the car's instrument cluster" loading="lazy">
+        <figcaption>The live dashboard running in the car during testing.</figcaption>
+      </figure>
+    </section>
+
+    <section class="prose" aria-labelledby="test">
+      <h2 id="test" class="tap">Testing on real cars</h2>
+      <p>We designed a validation experiment for every core function and ran them in real vehicles, including a Toyota Camry and a Dodge.</p>
+      <div class="numbers">
+        <div><b>1,800</b><span>requests in a 30-minute endurance run, zero disconnections, about 0.4% packet loss</span></div>
+        <div><b>Exact</b><span>match between our hand-decoded hex and the app for RPM and coolant temperature</span></div>
+        <div><b>±2%</b><span>mileage tracking accuracy over a 100 km test</span></div>
+        <div><b>28% / 45%</b><span>average and peak phone CPU while polling five PIDs every 0.3 s</span></div>
+      </div>
+      <h3>Finding the right polling speed</h3>
+      <p>Polling too fast overwhelms the adapter, and polling too slowly makes the dashboard lag. We tested four intervals on two adapter types:</p>
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th>Interval</th><th>Tecar</th><th>ELM327</th></tr></thead>
+          <tbody>
+            <tr><td>1 s</td><td>Reliable</td><td>Reliable</td></tr>
+            <tr><td>500 ms</td><td>Smooth</td><td>Occasional gaps</td></tr>
+            <tr><td>300 ms</td><td>No issues</td><td>Frequently unresponsive</td></tr>
+            <tr><td>Under 300 ms</td><td colspan="2">Up to 80% data loss on both</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>From this we set a 300–500 ms operating window that stays reliable across different hardware. Notifications arrived 10 days or 500 km ahead of the due service, and behaved the same on multiple Android phones. The final system met every "must" requirement and stayed within budget.</p>
+    </section>
+
+    <section class="prose" aria-labelledby="demo">
+      <h2 id="demo" class="tap">Demo</h2>
+      <figure class="figure narrow">
+        <video controls preload="none" playsinline poster="../assets/img/obd-demo-poster.jpg">
+          <source src="../assets/video/obd-demo.mp4" type="video/mp4">
+        </video>
+        <figcaption>Demonstration video from the final presentation.</figcaption>
+      </figure>
+      <figure class="slot"><b>More photos coming</b>Team photo, presentation day, the hardware setup in the car.</figure>
+    </section>
+
+    <section class="prose" aria-labelledby="next">
+      <h2 id="next" class="tap">What I'd build next</h2>
+      <ul>
+        <li>A standalone OBD microcontroller that logs and scores trips without the phone.</li>
+        <li>Cloud storage so the maintenance history follows the car across devices.</li>
+        <li>Machine-learning failure prediction on the logged data, and support for UDS on CAN.</li>
+      </ul>
+    </section>
+
+    <nav class="next-prev" aria-label="More projects">
+      <a href="../index.html#projects">All projects</a>
+      <a href="maintenance-system.html">Next: Maintenance-request system</a>
+    </nav>
+  </div>
+</main>
+<footer><div class="wrap"><span>© 2026 Abdulaziz Bajafar</span><a href="mailto:eng.abdulaziz.mb@gmail.com">eng.abdulaziz.mb@gmail.com</a></div></footer>
+</body>
+</html>

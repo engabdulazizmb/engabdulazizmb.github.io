@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Maintenance-Request and Work-Permit System — Abdulaziz Bajafar</title>
+<meta name="description" content="A system built at Mawani's Electrical Maintenance Department that replaced paper ISO 9001 forms for maintenance requests, work permits and spare parts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="mark" href="../index.html">Abdulaziz Bajafar</a>
+  <nav aria-label="Main">
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#projects" aria-current="page">Projects</a>
+    <a href="../kaust.html">KAUST</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <div class="bus">
+    <div class="page-head tap">
+      <a class="crumb" href="../index.html#projects">All projects</a>
+      <h1>Digital maintenance-request and work-permit system</h1>
+      <p class="lede">While working as an electrical engineer at Mawani's Electrical Maintenance Department, I saw how much time went into paper forms. I designed and built a system that moves maintenance requests, work permits and spare-parts requests onto one connected workflow. The department and its contractors now use it, and it saves them more than 20% of the processing time.</p>
+      <dl class="spec">
+        <div><dt>Where</dt><dd>Mawani, Jeddah Islamic Port</dd></div>
+        <div><dt>When</dt><dd>2026</dd></div>
+        <div><dt>Users</dt><dd>Department engineers and contractors</dd></div>
+        <div><dt>Built with</dt><dd>Google Apps Script, Google Workspace</dd></div>
+      </dl>
+    </div>
+
+    <section class="prose" aria-labelledby="problem">
+      <h2 id="problem" class="tap">The problem</h2>
+      <p>Maintenance across more than 25 substations runs on controlled ISO 9001 forms: a request to open a job, a permit before anyone works on equipment, and a form for spare parts. On paper, each form had to be filled in, signed, chased and filed by hand. Tracking where a job stood, or measuring performance across jobs, was slow and manual.</p>
+    </section>
+
+    <section class="prose" aria-labelledby="built">
+      <h2 id="built" class="tap">What I built</h2>
+      <figure class="figure mid">
+        <svg viewBox="0 0 760 300" role="img" aria-labelledby="wf-title" xmlns="http://www.w3.org/2000/svg" font-family="Archivo, Arial, sans-serif" style="width:100%;height:auto;background:#F5F6F3">
+          <title id="wf-title">Workflow: maintenance request, work permit, spare parts and job closure all feed a central log, which produces PDFs and KPI reports</title>
+          <line x1="70" y1="190" x2="690" y2="190" stroke="#B4BAC0" stroke-width="5"/>
+          <g text-anchor="middle" font-size="15" fill="#15202B">
+            <circle cx="90" cy="190" r="20" fill="#1C4F9C"/><text x="90" y="238" font-weight="700">Request</text><text x="90" y="257" font-size="12" fill="#56616C">job opened</text>
+            <circle cx="283" cy="190" r="20" fill="#1C4F9C"/><text x="283" y="238" font-weight="700">Work permit</text><text x="283" y="257" font-size="12" fill="#56616C">isolation approved</text>
+            <circle cx="476" cy="190" r="20" fill="#1C4F9C"/><text x="476" y="238" font-weight="700">Spare parts</text><text x="476" y="257" font-size="12" fill="#56616C">materials issued</text>
+            <circle cx="670" cy="190" r="20" fill="#15202B"/><text x="670" y="238" font-weight="700">Closed</text><text x="670" y="257" font-size="12" fill="#56616C">work complete</text>
+          </g>
+          <rect x="200" y="40" width="360" height="62" rx="5" fill="#15202B"/>
+          <text x="380" y="68" text-anchor="middle" font-size="17" fill="#fff" font-weight="700">Central log</text>
+          <text x="380" y="88" text-anchor="middle" font-size="13" fill="#C9D0D7">status tracking · auto-generated PDFs · KPIs</text>
+          <g stroke="#15202B" stroke-width="2" stroke-dasharray="4 4" fill="none">
+            <path d="M90 170 L250 102"/><path d="M283 170 L330 102"/><path d="M476 170 L430 102"/><path d="M670 170 L510 102"/>
+          </g>
+        </svg>
+        <figcaption>Every step of a job writes to one central log, so its status is always visible.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Digital versions of the department's own ISO 9001 forms</strong> for maintenance requests, work permits and spare parts.</li>
+        <li><strong>Automated tracking</strong>: every job carries its status from request to closure, so nobody has to chase paper to find out where it stands.</li>
+        <li><strong>A central log</strong> of all requests, permits and parts in one place,.</li>
+        <li><strong>Automatic PDF generation</strong> of the completed forms, ready to sign and archive.</li>
+        <li><strong>KPI and performance tracking</strong>, built on the data the log collects.</li>
+      </ul>
+    </section>
+
+    <section class="prose" aria-labelledby="impact">
+      <h2 id="impact" class="tap">Impact</h2>
+      <div class="numbers">
+        <div><b>20%+</b><span>less processing time for the department and contractors</span></div>
+        <div><b>25+</b><span>substations covered by one workflow</span></div>
+        <div><b>3</b><span>controlled forms digitized end to end</span></div>
+      </div>
+      <p>It was built from the inside: I wrote it while doing the same maintenance work it supports, so it fits how the department and its contractors actually work in the field.</p>
+    </section>
+
+    <section class="prose" aria-labelledby="screens">
+      <h2 id="screens" class="tap">Screens</h2>
+      <div class="gallery">
+        <figure class="slot"><b>Screenshot coming</b>Request form, using mock data.</figure>
+        <figure class="slot"><b>Screenshot coming</b>Central log and job status.</figure>
+        <figure class="slot"><b>Screenshot coming</b>Generated PDF permit, with details blurred.</figure>
+      </div>
+      <p class="muted">Screenshots will use sample data only. No operational details from the port are shown.</p>
+    </section>
+
+    <nav class="next-prev" aria-label="More projects">
+      <a href="vehicle-maintenance.html">Previous: Vehicle diagnostics</a>
+      <a href="fpga-mpu6050.html">Next: FPGA motion graphics</a>
+    </nav>
+  </div>
+</main>
+<footer><div class="wrap"><span>© 2026 Abdulaziz Bajafar</span><a href="mailto:eng.abdulaziz.mb@gmail.com">eng.abdulaziz.mb@gmail.com</a></div></footer>
+</body>
+</html>
