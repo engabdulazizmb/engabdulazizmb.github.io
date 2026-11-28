@@ -303,3 +303,5 @@ pre.code {
 .mock-actions b { background: #15202B; color: #fff; padding: 8px 14px; border-radius: 4px; }
 .mock-actions em { font-style: normal; background: #1a7a8c; color: #fff; padding: 6px 12px; border-radius: 4px; font-size: 0.85rem; }
 @media (max-width: 600px) { .mock-grid { grid-template-columns: 1fr; } }
+
+.secure-note { border-left: 3px solid var(--yellow); padding: 2px 0 2px 12px; margin: 0 0 0.9rem; color: var(--steel); font-size: 0.95rem; max-width: var(--measure); }
