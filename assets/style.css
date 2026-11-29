@@ -310,3 +310,22 @@ pre.code {
 .mock-thumb .mock { position: absolute; top: 50%; left: 50%; width: 640px; border: 0; border-radius: 0; transform: translate(-50%, -50%) scale(0.44); }
 .mock-thumb .mock-grid { grid-template-columns: 1fr 1fr; }
 .mock-thumb .mock-grid .wide { grid-column: 1 / -1; }
+
+/* Recreated KPI dashboard (maintenance system page) */
+.kpi { background: #fff; border: 1px solid #CDD1D4; border-radius: 6px; overflow: hidden; font-size: 0.9rem; }
+.kpi-bar { background: #1F3864; color: #fff; padding: 12px 18px; font-weight: 700; text-align: center; }
+.kpi-sub { text-align: center; color: var(--steel); font-size: 0.8rem; padding: 6px 12px 0; }
+.kpi-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; padding: 14px 16px; }
+.kpi-tiles div { border: 1px solid #1F3864; border-radius: 3px; text-align: center; padding: 6px 4px; }
+.kpi-tiles span { display: block; font-size: 0.7rem; color: #1F3864; background: #DCE6F2; margin: -6px -4px 6px; padding: 4px; font-weight: 600; }
+.kpi-tiles b { font-size: 1.25rem; color: #1F3864; }
+.kpi-table { width: calc(100% - 32px); margin: 0 16px 12px; border-collapse: collapse; font-size: 0.82rem; }
+.kpi-table th { background: #1F3864; color: #fff; padding: 6px 8px; font-weight: 600; }
+.kpi-table td { border-bottom: 1px solid #E1E4E6; padding: 6px 8px; text-align: center; }
+.kpi-table td:nth-child(2) { text-align: right; }
+.kpi-table .ok { background: #D7EFD9; color: #1E6B2A; font-weight: 600; }
+.kpi-table .no { background: #F6D2D2; color: #9B1C1C; font-weight: 600; }
+.kpi-types { display: flex; gap: 8px; justify-content: center; padding: 0 16px 16px; }
+.kpi-types span { padding: 4px 12px; border-radius: 3px; font-weight: 700; font-size: 0.8rem; direction: ltr; }
+.kpi-types .em { background: #C00000; color: #fff; } .kpi-types .cm { background: #FFC000; color: #15202B; } .kpi-types .pm { background: #00B050; color: #fff; }
+@media (max-width: 600px) { .kpi-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kpi-table { font-size: 0.72rem; } }
