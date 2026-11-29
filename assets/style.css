@@ -305,3 +305,8 @@ pre.code {
 @media (max-width: 600px) { .mock-grid { grid-template-columns: 1fr; } }
 
 .secure-note { border-left: 3px solid var(--yellow); padding: 2px 0 2px 12px; margin: 0 0 0.9rem; color: var(--steel); font-size: 0.95rem; max-width: var(--measure); }
+
+.project-row .thumb.mock-thumb { position: relative; background: #fff; }
+.mock-thumb .mock { position: absolute; top: 50%; left: 50%; width: 640px; border: 0; border-radius: 0; transform: translate(-50%, -50%) scale(0.44); }
+.mock-thumb .mock-grid { grid-template-columns: 1fr 1fr; }
+.mock-thumb .mock-grid .wide { grid-column: 1 / -1; }
