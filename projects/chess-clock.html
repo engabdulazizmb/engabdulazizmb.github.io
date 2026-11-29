@@ -58,8 +58,8 @@
       <h3>Configured at register level</h3>
       <p>The firmware sets every configuration bit itself (oscillator, watchdog, brown-out, code protection), along with the port directions for the LCD and buttons, and the interrupt enables. Buttons are debounced in software, and the pause button measures how long it's held to tell a tap from a reset.</p>
       <div class="gallery">
-        <figure><img class="contain" src="../assets/img/chess-flowchart.jpg" alt="Flowchart of the chess clock firmware from initialization through setup, play, switching and reset" loading="lazy"><figcaption>Firmware flowchart: setup, play, interrupt timing and reset.</figcaption></figure>
-        <figure><img class="contain" src="../assets/img/chess-proteus.jpg" alt="Proteus schematic with PIC18F4580, five buttons, resistors and LCD showing Set Initial Time" loading="lazy"><figcaption>The full circuit simulated in Proteus before building it.</figcaption></figure>
+        <figure><a href="../assets/img/chess-flowchart.jpg" target="_blank" rel="noopener"><img class="contain" src="../assets/img/chess-flowchart.jpg" alt="Flowchart of the chess clock firmware from initialization through setup, play, switching and reset" loading="lazy"></a><figcaption>Firmware flowchart: setup, play, interrupt timing and reset.</figcaption></figure>
+        <figure><a href="../assets/img/chess-proteus.jpg" target="_blank" rel="noopener"><img class="contain" src="../assets/img/chess-proteus.jpg" alt="Proteus schematic with PIC18F4580, five buttons, resistors and LCD showing Set Initial Time" loading="lazy"></a><figcaption>The full circuit simulated in Proteus before building it.</figcaption></figure>
       </div>
     </section>
 
@@ -68,12 +68,11 @@
       <p>After the design was proven in simulation, I built the circuit and flashed the compiled firmware to the PIC18F4580. This clip shows every function working on the real board.</p>
       <figure class="figure mid"><video controls preload="metadata" playsinline poster="../assets/chess/chess-4.jpg"><source src="../assets/chess/chess-clock-demo.mp4" type="video/mp4"></video><figcaption>Highlights from the hardware demo: setup, play, pause, reset and the win condition.</figcaption></figure>
       <div class="gallery">
-        <figure><img src="../assets/chess/chess-1.jpg" alt="LCD showing both players set to 3 minutes" loading="lazy"><figcaption>Both clocks set to the starting time.</figcaption></figure>
-        <figure><img src="../assets/chess/chess-2.jpg" alt="LCD showing player 1 clock counting down" loading="lazy"><figcaption>Player 1's clock running while player 2's waits.</figcaption></figure>
-        <figure><img src="../assets/chess/chess-3.jpg" alt="LCD showing both clocks frozen during pause" loading="lazy"><figcaption>Paused: both clocks hold their time.</figcaption></figure>
-        <figure><img src="../assets/chess/chess-4.jpg" alt="LCD showing Player 2 Wins" loading="lazy"><figcaption>Player 1's flag falls and the clock declares the winner.</figcaption></figure>
+        <figure><a href="../assets/chess/chess-1.jpg" target="_blank" rel="noopener"><img src="../assets/chess/chess-1.jpg" alt="LCD showing both players set to 3 minutes" loading="lazy"></a><figcaption>Both clocks set to the starting time.</figcaption></figure>
+        <figure><a href="../assets/chess/chess-2.jpg" target="_blank" rel="noopener"><img src="../assets/chess/chess-2.jpg" alt="LCD showing player 1 clock counting down" loading="lazy"></a><figcaption>Player 1's clock running while player 2's waits.</figcaption></figure>
+        <figure><a href="../assets/chess/chess-3.jpg" target="_blank" rel="noopener"><img src="../assets/chess/chess-3.jpg" alt="LCD showing both clocks frozen during pause" loading="lazy"></a><figcaption>Paused: both clocks hold their time.</figcaption></figure>
+        <figure><a href="../assets/chess/chess-4.jpg" target="_blank" rel="noopener"><img src="../assets/chess/chess-4.jpg" alt="LCD showing Player 2 Wins" loading="lazy"></a><figcaption>Player 1's flag falls and the clock declares the winner.</figcaption></figure>
       </div>
-      <p><a href="https://photos.app.goo.gl/DPs7uCgprGKTcHDQ6" target="_blank" rel="noopener">Watch the full walkthrough (Arabic)</a></p>
     </section>
 
     <nav class="next-prev" aria-label="More projects">
