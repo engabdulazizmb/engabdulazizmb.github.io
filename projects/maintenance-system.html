@@ -80,11 +80,13 @@
         <div><b>25+</b><span>substations covered by one workflow</span></div>
         <div><b>3 in 1</b><span>request, permit and spare-parts forms produced from a single entry</span></div>
       </div>
+      <h3>Supporting the department's ISO 9001 work</h3>
+      <p>While the department was preparing for ISO 9001, many of the KPIs the standard expects weren't being measured at all, because the data lived on paper. With every request, permit and spare part now passing through one system, those KPIs are calculated automatically from real records, which closed that gap as the ISO work progressed.</p>
       <p>It was built from the inside: I wrote it while doing the same maintenance work it supports, so it fits how the department and its contractors actually work in the field.</p>
     </section>
 
     <section class="prose" aria-labelledby="screens">
-      <h2 id="screens" class="tap">The request screen</h2>
+      <h2 id="screens" class="tap">Inside the system</h2>
       <figure class="figure mid">
         <div class="mock" dir="rtl" lang="ar" aria-label="Recreation of the request form with sample data">
           <div class="mock-bar">تقديم أو تعديل طلب صيانة (F-01)</div>
@@ -108,10 +110,32 @@
         </div>
         <figcaption>A recreation of the request screen with sample data. The real system runs in Arabic, as shown. No operational data from the port appears here.</figcaption>
       </figure>
-      <div class="gallery">
-        <figure class="slot"><b>Screenshot coming</b>A generated PDF, with sample data.</figure>
-        <figure class="slot"><b>Screenshot coming</b>The central log, with details blurred.</figure>
-      </div>
+      <figure class="figure mid">
+        <div class="kpi" dir="rtl" lang="ar" aria-label="Recreation of the KPI dashboard with sample figures">
+          <div class="kpi-bar">لوحة مؤشرات أداء الصيانة — إدارة الصيانة الكهربائية</div>
+          <div class="kpi-sub">وفق متطلبات ISO 9001:2015 · الفترة: جميع الأشهر</div>
+          <div class="kpi-tiles">
+            <div><span>إجمالي الطلبات</span><b>48</b></div>
+            <div><span>الطلبات المكتملة</span><b>41</b></div>
+            <div><span>معدل الإغلاق</span><b>85.4%</b></div>
+            <div><span>الإغلاق ضمن الموعد</span><b>88.0%</b></div>
+            <div><span>مؤشرات الأداء المحققة</span><b>8</b></div>
+            <div><span>الالتزام بالصيانة الوقائية</span><b>92.0%</b></div>
+          </div>
+          <table class="kpi-table">
+            <thead><tr><th>#</th><th>مؤشر الأداء</th><th>المستهدف</th><th>النتيجة</th><th>الحالة</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>زمن الاستجابة للصيانة</td><td>≤ 0:30</td><td>0:22</td><td class="ok">محقق</td></tr>
+              <tr><td>2</td><td>زمن الاستجابة للطوارئ</td><td>≤ 0:15</td><td>0:12</td><td class="ok">محقق</td></tr>
+              <tr><td>3</td><td>الإغلاق ضمن الموعد المستهدف</td><td>≥ 95%</td><td>96.0%</td><td class="ok">محقق</td></tr>
+              <tr><td>4</td><td>الالتزام بالصيانة الوقائية</td><td>≥ 95%</td><td>92.0%</td><td class="no">غير محقق</td></tr>
+              <tr><td>5</td><td>نسبة الامتثال للتوثيق</td><td>≥ 98%</td><td>100%</td><td class="ok">محقق</td></tr>
+            </tbody>
+          </table>
+          <div class="kpi-types"><span class="em">EM 6</span><span class="cm">CM 24</span><span class="pm">PM 18</span></div>
+        </div>
+        <figcaption>A recreation of the KPI dashboard the system feeds automatically, shown with sample figures. Ten KPIs are tracked, broken down by emergency, corrective and preventive maintenance.</figcaption>
+      </figure>
     </section>
 
     <nav class="next-prev" aria-label="More projects">
