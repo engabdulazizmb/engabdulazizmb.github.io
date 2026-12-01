@@ -368,3 +368,31 @@ section[id], [id="main"] { scroll-margin-top: 84px; }
 .tap::before { width: 18px; height: 18px; }
 .tap::after { left: calc(-1 * var(--rail) + 26px); width: calc(var(--rail) - 34px); }
 @media (max-width: 600px) { .tap::before { width: 15px; height: 15px; } }
+
+/* Ghost-button nav on a soft faded bar (v2) */
+.topbar {
+  border-image: linear-gradient(90deg, rgba(205,214,226,0.96) 0%, rgba(227,229,225,0.96) 35%, rgba(234,236,231,0.96) 65%, rgba(228,224,212,0.96) 100%) fill 0 // 0 100vmax;
+}
+.topbar nav { gap: 10px; }
+.topbar nav a {
+  background: transparent; color: var(--ink); font-weight: 500;
+  padding: 6px 16px; border: 1.5px solid var(--ink); border-radius: 3px;
+  box-shadow: 0 0 10px rgba(255,255,255,0.7);
+  transition: background-color .15s ease, color .15s ease;
+}
+.topbar nav a:hover { background: var(--ink); color: #fff; }
+.topbar nav a[aria-current="page"] { background: transparent; color: var(--blue); border-color: var(--blue); }
+.topbar nav a[aria-current="page"]:hover { background: var(--blue); color: #fff; }
+@media (max-width: 600px) { .topbar nav a { padding: 6px 4px; } }
+
+/* Page-head tap lines up with the "All projects" line */
+.page-head.tap::before, .page-head.tap::after { top: 37px; }
+.topbar { border-image: none; background: transparent; backdrop-filter: none; }
+.topbar::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1;
+  background:
+    radial-gradient(ellipse 45% 140% at 12% 0%, rgba(28,79,156,0.10), transparent 70%),
+    radial-gradient(ellipse 40% 140% at 88% 100%, rgba(240,180,0,0.10), transparent 70%),
+    rgba(232,234,229,0.97);
+  backdrop-filter: blur(6px);
+}
