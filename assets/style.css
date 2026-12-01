@@ -329,3 +329,35 @@ pre.code {
 .kpi-types span { padding: 4px 12px; border-radius: 3px; font-weight: 700; font-size: 0.8rem; direction: ltr; }
 .kpi-types .em { background: #C00000; color: #fff; } .kpi-types .cm { background: #FFC000; color: #15202B; } .kpi-types .pm { background: #00B050; color: #fff; }
 @media (max-width: 600px) { .kpi-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kpi-table { font-size: 0.72rem; } }
+
+/* ---------- Sticky top bar with clear section buttons ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  padding-top: 12px; padding-bottom: 12px;
+  /* full-width panel background behind the centred bar */
+  border-image: conic-gradient(rgba(227,229,225,0.96) 0 0) fill 0 // 0 100vmax;
+}
+.topbar::after {
+  content: ""; position: absolute; bottom: 0; left: 50%; width: 100vw;
+  transform: translateX(-50%); height: 1px; background: var(--rule);
+  box-shadow: 0 2px 6px rgba(21,32,43,0.08);
+}
+@supports (backdrop-filter: blur(6px)) {
+  .topbar { border-image: conic-gradient(rgba(227,229,225,0.95) 0 0) fill 0 // 0 100vmax; backdrop-filter: blur(6px); }
+}
+.topbar nav { gap: 8px; }
+.topbar nav a {
+  background: var(--ink); color: #fff; font-weight: 600;
+  padding: 8px 16px; border-radius: var(--radius-plate);
+  border-bottom: 3px solid var(--yellow);
+  transition: background-color .15s ease;
+}
+.topbar nav a:hover { background: var(--blue); color: #fff; text-decoration: none; }
+.topbar nav a[aria-current="page"] { background: var(--blue); color: #fff; text-decoration: none; }
+section[id], [id="main"] { scroll-margin-top: 84px; }
+@media (max-width: 600px) {
+  .topbar { padding-top: 10px; padding-bottom: 10px; gap: 8px; }
+  .topbar nav { gap: 6px; width: 100%; flex-wrap: nowrap; }
+  .topbar nav a { flex: 1; text-align: center; padding: 8px 4px; font-size: 0.85rem; }
+  section[id] { scroll-margin-top: 112px; }
+}
