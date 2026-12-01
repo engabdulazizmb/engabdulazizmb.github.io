@@ -362,3 +362,9 @@ section[id], [id="main"] { scroll-margin-top: 84px; }
   .topbar nav a { flex: 1; text-align: center; padding: 8px 4px; font-size: 0.85rem; }
   section[id] { scroll-margin-top: 112px; }
 }
+
+/* Centre the tap line on the node circle */
+.tap::before, .tap::after { box-sizing: border-box; top: 0.56em; transform: translateY(-50%); }
+.tap::before { width: 18px; height: 18px; }
+.tap::after { left: calc(-1 * var(--rail) + 26px); width: calc(var(--rail) - 34px); }
+@media (max-width: 600px) { .tap::before { width: 15px; height: 15px; } }
