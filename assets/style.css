@@ -354,6 +354,7 @@ pre.code {
 }
 .topbar nav a:hover { background: var(--blue); color: #fff; text-decoration: none; }
 .topbar nav a[aria-current="page"] { background: var(--blue); color: #fff; text-decoration: none; }
+body { overflow-x: clip; }
 section[id], [id="main"] { scroll-margin-top: 84px; }
 @media (max-width: 600px) {
   .topbar { padding-top: 10px; padding-bottom: 10px; gap: 8px; }
